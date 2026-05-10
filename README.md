@@ -29,5 +29,5 @@ run your exe file. go to your workspace directory in terminal and run like this:
 **windows**
 
 ```bash
-main.exe
+./main.exe
 ```

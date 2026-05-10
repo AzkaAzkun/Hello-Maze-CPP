@@ -7,6 +7,7 @@
 
 #include <conio.h>
 #include <queue>
+#include <climits>
 
 class MyGrid
 {
@@ -101,7 +102,7 @@ void MyGrid::UpdatePosition(){
       } else {
         myPerson.decY();
       }
-  } else if(move=='A' || move=='a' && gridTemplate[y][x-1] != '#') {
+  } else if(move=='A' || move=='a' ) {
       if (gridTemplate[y][x-1] == '#') {
         mode = MODE_HIT_OBSTACLE;
       } else {
@@ -136,26 +137,36 @@ void MyGrid::UpdatePosition(){
 }
 
 void MyGrid::ShowGrid(){
+  std::string output = "";
   for(int i=0;i < SizeY;i++){
     for(int j=0;j < SizeX;j++){
       if (i==myPerson.getPositionY() && j==myPerson.getPositionX()) {
-        std::cout << RED <<  "X" << RESET;
+        output += RED;
+        output += "X";
+        output += RESET;
       } else if (i==FinishPositionY && j==FinishPositionX) {
-        std::cout << BLUE << "F" << RESET;
+        output += BLUE;
+        output += "F";
+        output += RESET;
       } else {
         if (gridTemplate[i][j] == '*') {
-          std::cout << GOLD << gridTemplate[i][j] << RESET;
+          output += GOLD;
+          output += gridTemplate[i][j];
+          output += RESET;
         } else if (gridTemplate[i][j] == '.') {
-          std::cout << GREEN << gridTemplate[i][j] << RESET;
+          output += GREEN;
+          output += gridTemplate[i][j];
+          output += RESET;
         } else if (gridTemplate[i][j] == '#') {
-          std::cout << BG_GRAY << " " << BG_RESET;
+          output += BG_GRAY;
+          output += " ";
+          output += BG_RESET;
         }
       }
     }
-    std::cout << '\n';
+    output += '\n';
   }
-
-  
+  std::cout << output;
 }
 
 void MyGrid::ShowHint(){
@@ -250,30 +261,42 @@ void MyGrid::ShowHint(){
   //   std::cout << '\n';
   // }
 
+  std::string output = "";
   for(int i=0;i < SizeY;i++){
     for(int j=0;j < SizeX;j++){
       if (i==myPerson.getPositionY() && j==myPerson.getPositionX()) {
-        std::cout << RED <<  "X" << RESET;
+        output += RED;
+        output += "X";
+        output += RESET;
       } else if (i==FinishPositionY && j==FinishPositionX) {
-        std::cout << BLUE << "F" << RESET;
+        output += BLUE;
+        output += "F";
+        output += RESET;
       } else {
         if (backChar[i][j] == 'C') {
-          std::cout << BG_BRIGHT_YELLOW;
+          output += BG_BRIGHT_YELLOW;
         }
         if (gridTemplate[i][j] == '*') {
-          std::cout << GOLD << gridTemplate[i][j] << RESET;
+          output += GOLD;
+          output += gridTemplate[i][j];
+          output += RESET;
         } else if (gridTemplate[i][j] == '.') {
-          std::cout << GREEN << gridTemplate[i][j] << RESET;
+          output += GREEN;
+          output += gridTemplate[i][j];
+          output += RESET;
         } else if (gridTemplate[i][j] == '#') {
-          std::cout << BG_GRAY << " " << BG_RESET;
+          output += BG_GRAY;
+          output += " ";
+          output += BG_RESET;
         }
         if (backChar[i][j] == 'C') {
-          std::cout << BG_RESET;
+          output += BG_RESET;
         }
       }
     }
-    std::cout << '\n';
+    output += '\n';
   }
+  std::cout << output;
 }
 
 void MyGrid::addHint(){
