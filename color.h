@@ -1,0 +1,22 @@
+#pragma once
+
+#define RESET           "\033[00m"
+#define RED             "\033[31m"     
+#define GREEN           "\033[32m"     
+#define YELLOW          "\033[33m"     
+#define GOLD            "\033[38;5;220m"
+#define BLUE            "\033[34m"     
+#define MAGENTA         "\033[35m"     
+#define CYAN            "\033[36m"     
+#define WHITE           "\033[37m"     
+#define LIGHT_BLUE      "\033[94m"     
+#define LIGHT_GREEN     "\033[92m"     
+#define GRAY            "\033[90m"   
+#define LIGHT_GRAY      "\033[37m"
+#define BOLD            "\033[1m"      
+
+#define BG_GRAY           "\033[48;5;240m"
+#define BG_BLUE           "\033[44m"  
+#define BG_GREEN          "\033[102m"
+#define BG_BRIGHT_YELLOW  "\033[103m"
+#define BG_RESET          "\033[49m"  
