@@ -50,8 +50,13 @@ int main(int argc, char** argv) {
 		}
 
 		if(maze.checkFinish()){
-			std::cout << GREEN << "youu did it!!! :)))\n" << RESET;
-			return 0;
+			if (maze.loadNextMap()) {
+				std::cout << GREEN << "Level complete! Loading next map...\n" << RESET;
+				system("pause");
+			} else {
+				std::cout << GREEN << "You completed all maps! Congratulations!\n" << RESET;
+				return 0;
+			}
 		} else if (maze.isModeShutdown()) {
 			std::cout << "byeee!!! :(\n";
 			return 0;

@@ -14,6 +14,7 @@ class MyGrid
 private:
   size_t SizeX, SizeY;
   size_t FinishPositionX, FinishPositionY;
+  size_t currentMapIndex;
   MyPerson myPerson;
   std::vector<std::string> gridTemplate;
   size_t mode;
@@ -34,6 +35,7 @@ public:
 
   bool hitHint();
   bool checkFinish();
+  bool loadNextMap();
 
   bool isModeFinish();
   bool isModeHint();
@@ -47,7 +49,8 @@ public:
 
 MyGrid::MyGrid(/* args */)
 {
-  gridTemplate = ALL_MAPS[std::rand()%5];
+  currentMapIndex = 0;
+  gridTemplate = ALL_MAPS[currentMapIndex];
   std::vector<std::pair<int,int>> allowedPosition;
 
   mode = 0;
@@ -314,10 +317,38 @@ bool MyGrid::hitHint(){
 
 bool MyGrid::checkFinish(){
   if (myPerson.getPositionX()==FinishPositionX && myPerson.getPositionY()==FinishPositionY){
-    mode = 2;
+    mode = MODE_FINISH;
     return 1;
   }
   return 0;
+}
+
+bool MyGrid::loadNextMap(){
+  if (currentMapIndex + 1 >= ALL_MAPS.size()) {
+    return false;
+  }
+  currentMapIndex++;
+  gridTemplate = ALL_MAPS[currentMapIndex];
+
+  std::vector<std::pair<int,int>> allowedPosition;
+  SizeY = gridTemplate.size();
+  SizeX = gridTemplate[0].size();
+
+  for (int i = 0; i < SizeY; i++){
+    for (int j = 0; j < SizeX; j++){
+      if (gridTemplate[i][j] == '.') {
+        allowedPosition.push_back({i,j});
+      } else if (gridTemplate[i][j]=='F'){
+        FinishPositionX = j;
+        FinishPositionY = i;
+      }
+    }
+  }
+
+  myPerson.setPosition(allowedPosition);
+  hint = 1;
+  mode = MODE_DEFAULT;
+  return true;
 }
 
 void MyGrid::resetMode(){
